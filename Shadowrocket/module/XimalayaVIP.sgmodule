@@ -1,0 +1,23 @@
+#!name=喜马拉雅VIP解锁
+#!desc=解锁喜马拉雅 VIP / 付费内容（模版，具体匹配规则与脚本逻辑待补充）
+#!author=yuxilong
+#!category=解锁
+#!icon=https://raw.githubusercontent.com/YuXilong/module_scripts/main/icons/ximalaya.png
+#!homepage=https://github.com/YuXilong/module_scripts
+#!date=2026/06/04
+
+# ============================================================
+# 实现原理：
+#   1. [MITM] 声明需要解密的喜马拉雅域名（伪造证书做中间人解密 HTTPS）
+#   2. [Script] 用正则匹配 VIP / 付费判定相关的 API 响应
+#   3. script-path 指向 JS，在脚本内改写返回 JSON 的会员/付费字段后回写
+# 注意：以下 pattern 与 hostname 均为占位 TODO，需根据抓包结果替换为真实接口。
+# ============================================================
+
+[Script]
+# TODO: 替换为真实的 VIP / 付费判定接口正则
+喜马拉雅VIP解锁 = type=http-response,pattern=^https?:\/\/.*\.ximalaya\.com\/.*,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/YuXilong/module_scripts/main/Scripts/Ximalaya/ximalaya_vip.js
+
+[MITM]
+# TODO: 替换 / 收敛为真实需要解密的喜马拉雅域名
+hostname = %APPEND% *.ximalaya.com
